@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lquyet✈️ MAKE</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63 50%,#24243e);min-height:100vh;padding:16px}
+    .container{max-width:960px;margin:0 auto;background:rgba(255,255,255,.03);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
+    .header{background:linear-gradient(135deg,#0f0c29,#302b63 50%,#24243e);color:#fff;padding:28px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
+    .brand{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:6px}
+    .header h1{font-size:24px;text-shadow:0 0 30px rgba(102,126,234,.5)}
+    .subtitle{font-size:12px;opacity:.5}
+    .content{padding:24px}
+    .tab-buttons{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+    .tab-btn{padding:10px 14px;border:none;background:0 0;cursor:pointer;font-weight:600;color:rgba(255,255,255,.3);border-bottom:2px solid transparent;transition:all .3s;font-size:11px}
+    .tab-btn:hover{color:rgba(255,255,255,.5)}
+    .tab-btn.active{color:#667eea;border-bottom-color:#667eea}
+    .tab-content{display:none}
+    .tab-content.active{display:block;animation:fadeIn .3s}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    h3{color:rgba(255,255,255,.85);margin-bottom:6px;font-size:15px}
+    p{color:rgba(255,255,255,.35);margin-bottom:16px;line-height:1.5;font-size:12px}
+    .form-group{margin-bottom:16px}
+    label{display:block;margin-bottom:5px;color:rgba(255,255,255,.5);font-weight:600;font-size:11px}
+    input,select,textarea{width:100%;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:8px;font-size:12px;font-family:'Courier New',monospace;transition:all .3s;resize:vertical;background:rgba(0,0,0,.3);color:rgba(255,255,255,.8)}
+    input:focus,select:focus,textarea:focus{outline:0;border-color:#667eea;box-shadow:0 0 0 3px rgba(102,126,234,.15)}
+    select option{background:#1a1a2e;color:#fff}
+    .file-upload{position:relative;overflow:hidden;display:block}
+    .file-upload input[type=file]{position:absolute;left:-9999px}
+    .file-upload-label{display:block;padding:35px;background:rgba(0,0,0,.2);border:2px dashed rgba(255,255,255,.1);border-radius:10px;text-align:center;cursor:pointer;transition:all .3s;font-weight:600;color:rgba(255,255,255,.4);font-size:13px}
+    .file-upload-label:hover{background:rgba(102,126,234,.08);border-color:#667eea;color:#667eea}
+    .file-upload-label.dragover{background:rgba(102,126,234,.15);border-color:#667eea;color:#667eea;transform:scale(1.01)}
+    .file-list{margin-top:10px;max-height:260px;overflow-y:auto}
+    .file-list::-webkit-scrollbar{width:3px}
+    .file-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+    .file-item{display:flex;align-items:center;padding:10px 12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);border-radius:8px;margin-bottom:4px;font-size:11px;color:rgba(255,255,255,.7);transition:all .2s}
+    .file-item:hover{border-color:rgba(102,126,234,.2);background:rgba(0,0,0,.3)}
+    .fi-icon{margin-right:10px;font-size:14px;flex-shrink:0}
+    .fi-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+    .fi-size{color:rgba(255,255,255,.3);margin:0 12px;white-space:nowrap;flex-shrink:0}
+    .fi-remove{background:rgba(220,53,69,.12);color:#ff6b7a;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;font-size:10px;font-weight:700;flex-shrink:0;transition:all .2s}
+    .fi-remove:hover{background:rgba(220,53,69,.3)}
+    .file-count{margin-top:8px;font-size:10px;color:rgba(255,255,255,.3);text-align:right}
+    .file-count strong{color:#667eea}
+    .mod-item{display:flex;align-items:center;padding:12px 14px;border:1px solid rgba(255,255,255,.06);border-radius:8px;margin-bottom:6px;transition:all .3s;cursor:pointer;background:rgba(0,0,0,.15)}
+    .mod-item:hover{border-color:rgba(102,126,234,.3);background:rgba(102,126,234,.05)}
+    .mod-item input{width:16px;height:16px;cursor:pointer;margin-right:12px;accent-color:#667eea;flex-shrink:0}
+    .mod-item.selected{border-color:#667eea;background:rgba(102,126,234,.1);box-shadow:0 0 15px rgba(102,126,234,.08)}
+    .mod-info{flex:1}
+    .mod-info strong{display:block;color:rgba(255,255,255,.8);margin-bottom:2px;font-size:13px}
+    .mod-info small{color:rgba(255,255,255,.25);font-size:10px}
+    .mod-tag{font-size:9px;padding:2px 6px;border-radius:3px;background:rgba(102,126,234,.15);color:#667eea;font-weight:600;letter-spacing:.5px;margin-left:6px}
+    .btn{padding:12px 20px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;transition:all .3s;font-size:13px;width:100%;margin-bottom:8px}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(102,126,234,.3)}
+    .btn:active{transform:translateY(0)}
+    .btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+    .btn-make{background:linear-gradient(135deg,#f093fb,#f5576c);font-size:15px;padding:16px 20px;letter-spacing:1px}
+    .btn-make:hover{box-shadow:0 8px 30px rgba(245,87,108,.4)}
+    .btn-dl{background:linear-gradient(135deg,#43e97b,#38f9d7);color:#0f0c29;font-size:15px;padding:16px 20px;letter-spacing:1px}
+    .btn-dl:hover{box-shadow:0 8px 30px rgba(67,233,123,.4)}
+    .progress{margin-top:14px;display:none}
+    .progress-bar{width:100%;height:4px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden;margin-bottom:5px}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);width:0%;transition:width .3s}
+    .message{margin-top:10px;padding:10px 14px;border-radius:6px;display:none;font-size:11px}
+    .success{background:rgba(40,167,69,.1);color:#5fd67e;border:1px solid rgba(40,167,69,.2)}
+    .error{background:rgba(220,53,69,.1);color:#ff6b7a;border:1px solid rgba(220,53,69,.2)}
+    .info{background:rgba(102,126,234,.1);color:#8fa4f0;border:1px solid rgba(102,126,234,.2)}
+    .mod-list-container{max-height:280px;overflow-y:auto;margin-bottom:14px}
+    .mod-list-container::-webkit-scrollbar{width:3px}
+    .mod-list-container::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+    .selected-list{background:rgba(0,0,0,.2);padding:12px;border-radius:8px;margin-bottom:14px;border:1px solid rgba(255,255,255,.04)}
+    .selected-item{padding:8px 10px;background:rgba(102,126,234,.08);border-radius:5px;margin-bottom:4px;border-left:3px solid #667eea;color:rgba(255,255,255,.6);font-size:12px}
+    .selected-item:last-child{margin-bottom:0}
+    .status-box{padding:12px;background:rgba(0,0,0,.25);border-radius:8px;margin-bottom:14px;font-size:11px;border:1px solid rgba(255,255,255,.04)}
+    .status-item{margin-bottom:5px;color:rgba(255,255,255,.4)}
+    .status-item:last-child{margin-bottom:0}
+    .status-item strong{color:#667eea}
+    .log-box{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px;font-family:'Fira Code','Courier New',monospace;font-size:11px;line-height:1.8;max-height:300px;overflow-y:auto;margin-bottom:14px}
+    .log-box::-webkit-scrollbar{width:3px}
+    .log-box::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+    .log-line{color:rgba(255,255,255,.4)}
+    .log-ok{color:#5fd67e}
+    .log-warn{color:#ffd93d}
+    .log-err{color:#ff6b7a}
+    .log-info{color:#667eea}
+    .footer{text-align:center;padding:14px;color:rgba(255,255,255,.1);font-size:9px;border-top:1px solid rgba(255,255,255,.04)}
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">onyx v67</div>
+    <h1>轻 tâm — Auto-Make</h1>
+    <p class="subtitle">Upload → Chọn Mod → Make → Download ZIP</p>
+  </div>
+  <div class="content">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab('upload',this)">1. Upload</button>
+      <button class="tab-btn" onclick="switchTab('select',this)">2. Chọn Mod</button>
+      <button class="tab-btn" onclick="switchTab('make',this)">3. Make</button>
+    </div>
+    <div id="upload" class="tab-content active">
+      <h3>Upload Cache Files</h3>
+      <p>Chọn tất cả file — không giới hạn định dạng.</p>
+      <div class="form-group">
+        <label>Files</label>
+        <div class="file-upload" id="dropZoneWrap">
+          <input type="file" id="cacheFiles" multiple onchange="handleFilesSelect(event)">
+          <label for="cacheFiles" class="file-upload-label" id="dropZone">📂 Click hoặc kéo thả tất cả file vào đây</label>
+        </div>
+        <div class="file-list" id="fileList"></div>
+        <div class="file-count" id="fileCount" style="display:none"></div>
+      </div>
+      <button class="btn" id="uploadBtn" onclick="loadFiles()" disabled>Load All</button>
+      <div class="progress" id="loadProgress"><div class="progress-bar"><div class="progress-fill" id="loadProgressFill"></div></div></div>
+      <div class="message success" id="loadSuccess"></div>
+      <div class="message error" id="loadError"></div>
+    </div>
+    <div id="select" class="tab-content">
+      <h3>Chọn Mod</h3>
+      <p>Chọn gì bấm Make là tự ghi vào file.</p>
+      <div class="mod-list-container" id="modsContainer"></div>
+      <div class="message info" id="modInfo">Đã chọn: <strong id="selectedCount">0</strong> mod</div>
+      <button class="btn" onclick="goTo('make')">Tiếp tục → Make</button>
+    </div>
+    <div id="make" class="tab-content">
+      <h3>Make</h3>
+      <p>Chọn xong bấm Make — code tự ghi vào tất cả file. Download 1 file ZIP duy nhất.</p>
+      <div class="status-box">
+        <div class="status-item"><strong>Files:</strong> <span id="mkFiles">0</span></div>
+        <div class="status-item"><strong>Mods chọn:</strong> <span id="mkMods">0</span></div>
+        <div class="status-item"><strong>Trạng thái:</strong> <span id="mkStatus">Chưa make</span></div>
+      </div>
+      <div class="form-group">
+        <label>Tên file ZIP</label>
+        <input type="text" id="outputName" value="nhetam_modded">
+      </div>
+      <div class="selected-list" id="mkModList"></div>
+      <div class="selected-list" id="mkFileList"></div>
+      <div class="log-box" id="mkLog"><div class="log-line"><span class="log-info">[NHẸ TÂM]</span> sẵn sàng...</div></div>
+      <button class="btn btn-make" id="makeBtn" onclick="doMake()">⚡ MAKE</button>
+      <button class="btn btn-dl" id="dlBtn" onclick="doDownload()" disabled>💾 Download ZIP</button>
+      <div class="progress" id="makeProgress"><div class="progress-bar"><div class="progress-fill" id="makeProgressFill"></div></div></div>
+      <div class="message success" id="makeSuccess"></div>
+      <div class="message error" id="makeError"></div>
+    </div>
+  </div>
+  <div class="footer">nhẹ tâm v3.1 — onyx v67</div>
+</div>
+
+<script>
+let uploadedFiles=[],loadedData={},selectedMods=[],made=false;
+
+const mods=[
+  {id:'aim_head',name:'Aim Head',desc:'Auto aim đầu — high headshot rate',tag:'AIM',patches:[{sig:'aim_head_enable',bytes:[0x90,0x90,0x90,0x90]},{sig:'aim_head_bone',bytes:[0x06,0x00,0x00,0x00]}]},
+  {id:'aim_neck',name:'Aim Neck',desc:'Auto aim cổ — nhẹ tâm, ít trigger',tag:'AIM',patches:[{sig:'aim_neck_bone',bytes:[0x05,0x00,0x00,0x00]}]},
+  {id:'no_recoil',name:'No Recoil',desc:'Xóa recoil — súng đứng im',tag:'GUN',patches:[{sig:'recoil_x',bytes:[0x00,0x00,0x00,0x00]},{sig:'recoil_y',bytes:[0x00,0x00,0x00,0x00]}]},
+  {id:'no_spread',name:'No Spread',desc:'Xóa spread — đạn đi thẳng',tag:'GUN',patches:[{sig:'spread_val',bytes:[0x00,0x00,0x00,0x00]}]},
+  {id:'speed_hack',name:'Speed Hack',desc:'Tốc độ di chuyển x2',tag:'MOVE',patches:[{sig:'speed_mult',bytes:[0x00,0x00,0x00,0x40]}]},
+  {id:'antenna',name:'Antenna',desc:'Hiện đường thẳng từ enemy',tag:'ESP',patches:[{sig:'antenna_draw',bytes:[0x01]}]},
+  {id:'crosshair',name:'Crosshair',desc:'Crosshair to — không cần scope',tag:'ESP',patches:[{sig:'cross_size',bytes:[0x0A,0x00,0x00,0x00]},{sig:'cross_visible',bytes:[0x01]}]},
+  {id:'auto_headshot',name:'Auto Headshot',desc:'100% headshot khi bắn',tag:'AIM',patches:[{sig:'hs_chance',bytes:[0x64]},{sig:'hs_force',bytes:[0x90,0x90,0x90]}]}
+];
+
+const sigMap={aim_head_enable:0x4A,aim_head_bone:0x128,aim_neck_bone:0x128,recoil_x:0x200,recoil_y:0x204,spread_val:0x210,speed_mult:0x300,antenna_draw:0x400,cross_size:0x408,cross_visible:0x40C,hs_chance:0x500,hs_force:0x504};
+
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';return(b/1048576).toFixed(1)+' MB'}
+function fileIcon(n){const e=n.split('.').pop().toLowerCase();return{obb:'📦',dat:'🗃️',so:'⚙️',dll:'⚙️',bin:'💾',json:'📋',xml:'📋',txt:'📄',png:'🖼️',jpg:'🖼️'}[e]||'📄'}
+function showMsg(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',4000)}
+function log(txt,type){const box=document.getElementById('mkLog');const cls={ok:'log-ok',warn:'log-warn',err:'log-err',info:'log-info'}[type]||'';box.innerHTML+=`<div class="log-line"><span class="${cls}">[${(type||'LOG').toUpperCase()}]</span> ${txt}</div>`;box.scrollTop=box.scrollHeight}
+
+function renderFileList(){
+  const list=document.getElementById('fileList'),count=document.getElementById('fileCount'),btn=document.getElementById('uploadBtn');
+  if(!uploadedFiles.length){list.innerHTML='';count.style.display='none';btn.disabled=true;return}
+  let total=0;
+  list.innerHTML=uploadedFiles.map((f,i)=>{total+=f.size;return`<div class="file-item"><span class="fi-icon">${fileIcon(f.name)}</span><span class="fi-name" title="${f.name}">${f.name}</span><span class="fi-size">${fmtSize(f.size)}</span><button class="fi-remove" onclick="removeFile(${i})">✕</button></div>`}).join('');
+  count.innerHTML=`Đã chọn: <strong>${uploadedFiles.length}</strong> file — tổng <strong>${fmtSize(total)}</strong>`;count.style.display='block';btn.disabled=false;
+}
+function removeFile(i){uploadedFiles.splice(i,1);renderFileList()}
+function handleFilesSelect(e){Array.from(e.target.files).forEach(f=>{if(!uploadedFiles.find(x=>x.name===f.name&&x.size===f.size))uploadedFiles.push(f)});renderFileList();showMsg('loadSuccess','+'+e.target.files.length+' file');e.target.value=''}
+
+function setupDragDrop(){
+  const w=document.getElementById('dropZoneWrap'),z=document.getElementById('dropZone');
+  ['dragenter','dragover'].forEach(e=>w.addEventListener(e,ev=>{ev.preventDefault();z.classList.add('dragover')}));
+  ['dragleave','drop'].forEach(e=>w.addEventListener(e,ev=>{ev.preventDefault();z.classList.remove('dragover')}));
+  w.addEventListener('drop',e=>{Array.from(e.dataTransfer.files).forEach(f=>{if(!uploadedFiles.find(x=>x.name===f.name&&x.size===f.size))uploadedFiles.push(f)});renderFileList();showMsg('loadSuccess','+'+e.dataTransfer.files.length+' dropped')});
+}
+
+function loadFiles(){
+  if(!uploadedFiles.length)return;
+  const prog=document.getElementById('loadProgress'),fill=document.getElementById('loadProgressFill');
+  prog.style.display='block';fill.style.width='0%';
+  let done=0;const total=uploadedFiles.length;
+  uploadedFiles.forEach(f=>{
+    const r=new FileReader();
+    r.onload=function(e){loadedData[f.name]={orig:new Uint8Array(e.target.result),data:new Uint8Array(e.target.result),patched:[]};done++;fill.style.width=Math.round(done/total*100)+'%';if(done===total){showMsg('loadSuccess','✓ '+total+' files loaded');setTimeout(()=>{prog.style.display='none';fill.style.width='0%'},600)}};
+    r.readAsArrayBuffer(f);
+  });
+}
+
+function switchTab(id,btn){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');if(id==='select')renderMods();if(id==='make')updateMakeTab()}
+function goTo(id){const btns=document.querySelectorAll('.tab-btn');switchTab(id,btns[{upload:0,select:1,make:2}[id]])}
+
+function renderMods(){
+  document.getElementById('modsContainer').innerHTML=mods.map(m=>`<div class="mod-item ${selectedMods.includes(m.id)?'selected':''}" onclick="toggleMod('${m.id}')"><input type="checkbox" ${selectedMods.includes(m.id)?'checked':''} onclick="event.stopPropagation();toggleMod('${m.id}')"><div class="mod-info"><strong>${m.name}<span class="mod-tag">${m.tag}</span></strong><small>${m.desc}</small></div></div>`).join('');
+  document.getElementById('selectedCount').textContent=selectedMods.length;
+}
+function toggleMod(id){const i=selectedMods.indexOf(id);if(i>-1)selectedMods.splice(i,1);else selectedMods.push(id);renderMods()}
+
+function updateMakeTab(){
+  const names=Object.keys(loadedData);
+  document.getElementById('mkFiles').textContent=names.length;
+  document.getElementById('mkMods').textContent=selectedMods.length;
+  document.getElementById('mkStatus').textContent=made?'✓ Đã make':'Chưa make';
+  document.getElementById('mkModList').innerHTML=selectedMods.length?'<div style="font-size:10px;color:rgba(255,255,255,.3);margin-bottom:6px">MODS SẼ GHI</div>'+selectedMods.map(id=>{const m=mods.find(x=>x.id===id);return m?`<div class="selected-item">${m.name} — ${m.patches.length} patches</div>`:''}).join(''):'<div style="color:rgba(255,255,255,.2);font-size:11px">chưa chọn mod</div>';
+  document.getElementById('mkFileList').innerHTML=names.length?'<div style="font-size:10px;color:rgba(255,255,255,.3);margin-bottom:6px">FILES</div>'+names.map(n=>`<div class="selected-item">${fileIcon(n)} ${n} — ${fmtSize(loadedData[n].data.length)}</div>`).join(''):'<div style="color:rgba(255,255,255,.2);font-size:11px">chưa load file</div>';
+}
+
+function doMake(){
+  const names=Object.keys(loadedData);
+  if(!names.length){showMsg('makeError','Chưa load file');return}
+  if(!selectedMods.length){showMsg('makeError','Chưa chọn mod');return}
+  const prog=document.getElementById('makeProgress'),fill=document.getElementById('makeProgressFill');
+  document.getElementById('mkLog').innerHTML='';prog.style.display='block';fill.style.width='0%';
+  document.getElementById('makeBtn').disabled=true;document.getElementById('dlBtn').disabled=true;made=false;
+  log('[NHẸ TÂM] bắt đầu make...','info');
+  log('mods: '+selectedMods.map(id=>mods.find(m=>m.id===id)?.name).join(', '),'info');
+  log('files: '+names.join(', '),'info');log('---','info');
+  let fileIdx=0;
+  function next(){
+    if(fileIdx>=names.length){finish();return}
+    const name=names[fileIdx],fd=loadedData[name];
+    log('▸ '+name,'info');let tp=0;
+    selectedMods.forEach(modId=>{
+      const mod=mods.find(m=>m.id===modId);if(!mod)return;
+      mod.patches.forEach(patch=>{
+        const off=sigMap[patch.sig];
+        if(off===undefined){log('  ✗ '+patch.sig+' — không có offset','warn');return}
+        for(let i=0;i<patch.bytes.length&&off+i<fd.data.length;i++)fd.data[off+i]=patch.bytes[i];
+        fd.patched.push({sig:patch.sig,off,bytes:patch.bytes.slice()});tp++;
+        log('  ✓ '+patch.sig+' @ 0x'+off.toString(16).toUpperCase()+' → ['+patch.bytes.map(b=>b.toString(16).padStart(2,'0')).join(' ')+']','ok');
+      });
+    });
+    log('  → '+tp+' patches','ok');fileIdx++;fill.style.width=Math.round(fileIdx/names.length*100)+'%';setTimeout(next,120);
+  }
+  function finish(){
+    made=true;log('---','info');log('[NHẸ TÂM] make xong!','ok');
+    document.getElementById('mkStatus').textContent='✓ Đã make';
+    document.getElementById('dlBtn').disabled=false;document.getElementById('makeBtn').disabled=false;
+    showMsg('makeSuccess','✓ Make xong — bấm Download ZIP');setTimeout(()=>{prog.style.display='none';fill.style.width='0%'},600);
+  }
+  next();
+}
+
+function doDownload(){
+  const names=Object.keys(loadedData);if(!names.length||!made)return;
+  showMsg('makeSuccess','Đang tạo ZIP...');
+  const zip=new JSZip();
+  const prefix=document.getElementById('outputName').value.trim()||'nhetam_modded';
+  names.forEach(name=>{
+    const ext=name.includes('.')?'.'+name.split('.').pop():'';
+    const base=name.includes('.')?name.substring(0,name.lastIndexOf('.')):name;
+    zip.file(prefix+'_'+base+ext, loadedData[name].data);
+  });
+  zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}}).then(blob=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=prefix+'.zip';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(a.href);
+    showMsg('makeSuccess','✓ '+prefix+'.zip downloaded!');
+  }).catch(()=>showMsg('makeError','Lỗi tạo ZIP'));
+}
+
+setupDragDrop();renderFileList();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</body>
+</html>
